@@ -14,10 +14,6 @@ set -eu
 
 source /etc/os-release
 
-nv_os_release="${ID}${VERSION_ID}"
-
-cat <<EOF
-{
-  "nv_os_release": "${nv_os_release}"
-}
-EOF
+# Use Python to safely escape the fact value as JSON.
+python3 -c 'import json, sys; print(json.dumps({"nv_os_release": sys.argv[1] + sys.argv[2]}))' "$ID" "$VERSION_ID" 2>/dev/null || \
+python -c 'import json, sys; print(json.dumps({"nv_os_release": sys.argv[1] + sys.argv[2]}))' "$ID" "$VERSION_ID"
