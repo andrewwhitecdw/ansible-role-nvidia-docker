@@ -14,7 +14,7 @@
     url: "{{ nvidia_docker_repo_gpg_url }}"
     state: present
   when: nvidia_docker_add_repo
-  environment: "{{ proxy_env if proxy_env is defined else {} }}"
+  environment: "{{ proxy_env | default({}) }}"
   become: true
 
 - name: Add repo
@@ -25,7 +25,7 @@
     owner: root
     group: root
   when: nvidia_docker_add_repo
-  environment: "{{ proxy_env if proxy_env is defined else {} }}"
+  environment: "{{ proxy_env | default({}) }}"
   become: true
 
 - name: Install packages
@@ -34,5 +34,5 @@
     state: present
     update_cache: true
   notify: Restart docker
-  environment: "{{ proxy_env if proxy_env is defined else {} }}"
+  environment: "{{ proxy_env | default({}) }}"
   become: true
