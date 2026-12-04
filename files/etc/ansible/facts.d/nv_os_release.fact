@@ -12,7 +12,8 @@
 
 set -eu
 
-source /etc/os-release
+# Allow tests to inject a mocked os-release file.
+source "${NV_OS_RELEASE_PATH:-/etc/os-release}"
 
 nv_os_release="${ID}${VERSION_ID}"
 
