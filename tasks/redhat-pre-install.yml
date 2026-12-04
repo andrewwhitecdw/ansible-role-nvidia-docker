@@ -6,6 +6,7 @@
       - nvidia-docker2
     state: absent
     autoremove: true
+  become: true
 
 - name: Add repo
   ansible.builtin.get_url:
@@ -16,6 +17,7 @@
     group: root
   when: nvidia_docker_add_repo
   environment: "{{ proxy_env if proxy_env is defined else {} }}"
+  become: true
 
 
 - name: Install packages
@@ -25,3 +27,4 @@
     update_cache: true
   notify: restart docker
   environment: "{{ proxy_env if proxy_env is defined else {} }}"
+  become: true
